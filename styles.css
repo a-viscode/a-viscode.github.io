@@ -512,13 +512,16 @@ article[id] { scroll-margin-top: 96px; }
 .wallpaper-frame { border-radius: var(--r-lg); overflow: hidden; background: #0d0d0f; border: 1px solid var(--line-light); }
 .wallpaper-frame img { width: 100%; height: auto; display: block; transition: transform 1.1s var(--ease-out); }
 .wallpaper-frame:hover img { transform: scale(1.025); }
-/* full-bleed dark gallery band: the wallpaper's own ground is allowed to run edge to edge,
-   so the ribbon keeps the brightness it has in the original file */
-.desktop-band { background: #0d0d0f; color: var(--ink-light); padding-top: clamp(34px, 4.6vw, 60px); overflow: hidden; }
-.desktop-band-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: clamp(20px, 2.6vw, 32px); }
+/* contained gallery plate: dark ground around the wallpaper so the ribbon stays vivid,
+   but inside the page grid — not edge-to-edge across the whole viewport */
+.desktop-panel { max-width: 1040px; margin-inline: auto; background: #0d0d0f; color: var(--ink-light); border-radius: var(--r-lg); padding: clamp(18px, 2.4vw, 32px); box-shadow: 0 24px 60px -30px rgba(16, 16, 16, 0.45); }
+.desktop-band-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: clamp(16px, 2vw, 24px); }
 .desktop-band-head > div { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-.desktop-title { font-weight: 700; font-size: clamp(1.2rem, 2vw, 1.6rem); letter-spacing: -0.025em; color: var(--ink-light); }
-.desktop-meta { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+.desktop-title { font-weight: 700; font-size: clamp(1.15rem, 1.8vw, 1.5rem); letter-spacing: -0.025em; color: var(--ink-light); }
+.desktop-meta { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(244, 242, 236, 0.5); }
 .desktop-canvas { margin: 0; line-height: 0; }
-.desktop-canvas img { width: 100%; height: auto; display: block; }
-.desktop-band + .light-section { border-top: 0; }
+.desktop-canvas img { width: 100%; height: auto; display: block; border-radius: 16px; }
+@media (max-width: 560px) {
+  .desktop-panel { padding: 16px; border-radius: var(--r-md); }
+  .desktop-band-head .btn { width: 100%; }
+}
