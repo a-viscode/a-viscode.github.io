@@ -286,8 +286,9 @@
     }
 
     cards.forEach((card, i) => {
-      card.addEventListener('click', () => {
-        if (i !== active) { setActive(i); restart(); }
+      card.addEventListener('click', (e) => {
+        // First click selects the card; clicking the selected card follows its link to the Logbook.
+        if (i !== active) { e.preventDefault(); setActive(i); restart(); }
       });
       card.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') { e.preventDefault(); setActive(active + 1); restart(); cards[active].focus(); }

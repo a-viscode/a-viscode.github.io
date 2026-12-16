@@ -27,6 +27,7 @@
       <nav class="nav-links" id="primary-nav" aria-label="Primary">
         <a class="nav-link" href="index.html">Home</a>
         <a class="nav-link" href="work.html" aria-current="page">Work</a>
+        <a class="nav-link" href="logbook.html">Logbook</a>
         <a class="nav-link" href="about.html">About</a>
       </nav>
       <div class="nav-right">
@@ -77,60 +78,82 @@
       <div class="wrap">
         <div class="sec-head">
           <h2>Plugins</h2>
-          <p>Built inside DeepSeek Harness — a local operator layer that keeps work honest, affordable and remembered. Select a card to inspect it.</p>
+          <p>Built inside DeepSeek Harness — a local operator layer that keeps work honest, affordable and remembered. Select a card, then click again to open its Logbook and read what changed and why.</p>
         </div>
 
         <div class="rail" id="plugin-rail" aria-label="DeepSeek Harness plugins">
           <div class="rail-stage" role="group" aria-roledescription="carousel" aria-label="Plugin selection">
-            <button class="rail-card is-active" type="button" data-name="Ashua Guard">
+            <a class="rail-card is-active" href="logbook.html#ashua-hud" data-name="Ashua HUD">
+              <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+              <span class="rc-top"><span>DSH plugin</span><span class="sig"><i></i>v0.5 · New</span></span>
+              <h3>Ashua HUD</h3>
+              <span class="rc-desc">One floating panel for funds, to-do, inbox, delegations, memory and skills — rebuilt in the new brand with real Settings and a Brushed Silver light mode.</span>
+              <span class="rc-foot"><span>Instrument</span><span>Redesign</span></span>
+              <span class="rc-open">Read the Logbook <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="rail-card" href="logbook.html#ashua-studio" data-name="Ashua Studio">
+              <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+              <span class="rc-top"><span>Local review board</span><span class="sig"><i></i>v2.1 · New</span></span>
+              <h3>Ashua Studio</h3>
+              <span class="rc-desc">The local design review bench — redesigned UI, Settings with interface scale and zoom, full screen + open-tab redirect, and light mode wired to the DSH host.</span>
+              <span class="rc-foot"><span>Review bench</span><span>Redesign</span></span>
+              <span class="rc-open">Read the Logbook <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="rail-card" href="logbook.html#ashua-guard" data-name="Ashua Guard">
               <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
               <span class="rc-top"><span>DSH plugin</span><span class="sig"><i></i>In use</span></span>
               <h3>Ashua Guard</h3>
               <span class="rc-desc">Protects a session from growing too expensive: a nudge at thirty minutes and a warning when time or spend runs long.</span>
               <span class="rc-foot"><span>Guardrails</span><span>Cost awareness</span></span>
-            </button>
-            <button class="rail-card" type="button" data-name="Ashua Todo">
+              <span class="rc-open">Read the Logbook <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="rail-card" href="logbook.html#ashua-todo" data-name="Ashua Todo">
               <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
               <span class="rc-top"><span>DSH plugin</span><span class="sig"><i></i>In use</span></span>
               <h3>Ashua Todo</h3>
               <span class="rc-desc">The only writer of Project_Ashua's vault to-do lists — stable IDs, sections, evidence links and a retire path.</span>
               <span class="rc-foot"><span>Vault</span><span>Workflow</span></span>
-            </button>
-            <button class="rail-card" type="button" data-name="Ashua Memory Map">
+              <span class="rc-open">Read the Logbook <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="rail-card" href="logbook.html#ashua-memory-map" data-name="Ashua Memory Map">
               <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
               <span class="rc-top"><span>DSH plugin</span><span class="sig"><i></i>In use</span></span>
               <h3>Ashua Memory Map</h3>
               <span class="rc-desc">See the vault's memory network and live retrieval trails inside DeepSeek Harness — and stage an Obsidian graph note.</span>
               <span class="rc-foot"><span>Memory</span><span>Retrieval</span></span>
-            </button>
-            <button class="rail-card" type="button" data-name="Ashua Inbox">
+              <span class="rc-open">Read the Logbook <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="rail-card" href="logbook.html#ashua-inbox" data-name="Ashua Inbox">
               <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
               <span class="rc-top"><span>DSH plugin</span><span class="sig"><i></i>In use</span></span>
               <h3>Ashua Inbox</h3>
               <span class="rc-desc">One append-only notice bus every plugin, task or agent can publish to — read from a sidebar chip and panel.</span>
               <span class="rc-foot"><span>Notices</span><span>Coordination</span></span>
-            </button>
-            <button class="rail-card" type="button" data-name="Ashua Coordinator">
+              <span class="rc-open">Read the Logbook <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="rail-card" href="logbook.html#ashua-coordinator" data-name="Ashua Coordinator">
               <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
               <span class="rc-top"><span>DSH plugin</span><span class="sig"><i></i>In use</span></span>
               <h3>Ashua Coordinator</h3>
               <span class="rc-desc">Host-only delegation coordinator and monitoring card — one step-thresholded delegate at a time, with budget visibility.</span>
               <span class="rc-foot"><span>Delegation</span><span>Budget</span></span>
-            </button>
-            <button class="rail-card" type="button" data-name="Ashua Vault Memory">
+              <span class="rc-open">Read the Logbook <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="rail-card" href="logbook.html#ashua-vault-memory" data-name="Ashua Vault Memory">
               <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
               <span class="rc-top"><span>DSH plugin</span><span class="sig"><i></i>In use</span></span>
               <h3>Ashua Vault Memory</h3>
               <span class="rc-desc">Local Obsidian vault memory for DeepSeek Harness — cached anchors, hybrid retrieval with BM25 scoring and synonym expansion.</span>
               <span class="rc-foot"><span>Retrieval</span><span>Local first</span></span>
-            </button>
+              <span class="rc-open">Read the Logbook <span aria-hidden="true">→</span></span>
+            </a>
           </div>
 
           <div class="rail-controls">
             <div class="rail-dots" role="group" aria-label="Choose a plugin"></div>
             <button class="rail-pause" type="button" aria-label="Pause the selection rail"></button>
           </div>
-          <p class="rail-hint">Click a card · arrow keys to move · pause anytime</p>
+          <p class="rail-hint">Click a card to select · click again to open its Logbook · arrow keys move · pause anytime</p>
         </div>
       </div>
     </section>
@@ -149,6 +172,7 @@
         <nav aria-label="Footer">
           <div class="footer-links">
             <a href="work.html">Work</a>
+            <a href="logbook.html">Logbook</a>
             <a href="about.html">About</a>
             <a href="https://github.com/a-viscode" target="_blank" rel="noopener">GitHub ↗</a>
             <a href="https://www.instagram.com/a_viscode/" target="_blank" rel="noopener">Instagram ↗</a>

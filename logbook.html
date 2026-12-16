@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logbook — Project_Ashua</title>
+  <meta name="description" content="The Project_Ashua logbook: development notes on Ashua HUD, Ashua Studio and the DeepSeek Harness plugins — what changed, which decisions shaped it, and the before-and-after evidence.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#eceae3">
+  <meta property="og:title" content="Logbook — Project_Ashua">
+  <meta property="og:description" content="What changed and why — development notes from the Project_Ashua studio.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/mark-frame1.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/PlusJakartaSans-wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-light">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Project_Ashua — home">
+        <span class="brand-mark"><img src="assets/img/mark-frame2.svg" alt="" width="36" height="34"></span>
+        <span class="brand-name">Project_Ashua</span>
+      </a>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="work.html">Work</a>
+        <a class="nav-link" href="logbook.html" aria-current="page">Logbook</a>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn btn--outline-ink btn--sm" href="https://github.com/a-viscode" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <div class="head-row">
+          <h1>Logbook<span style="color:var(--orange)">.</span></h1>
+        </div>
+        <p>Development notes — what changed, why it changed, and the evidence left behind. Written as the work happens, not after it is polished for a pitch.</p>
+      </div>
+    </section>
+
+    <section class="light-section" aria-label="Logbook entries">
+      <div class="wrap">
+        <div class="log-jump" role="navigation" aria-label="Jump to a project logbook">
+          <a class="chip" href="#ashua-hud">Ashua HUD</a>
+          <a class="chip" href="#ashua-studio">Ashua Studio</a>
+          <a class="chip" href="#ashua-guard">Guard</a>
+          <a class="chip" href="#ashua-todo">Todo</a>
+          <a class="chip" href="#ashua-memory-map">Memory Map</a>
+          <a class="chip" href="#ashua-inbox">Inbox</a>
+          <a class="chip" href="#ashua-coordinator">Coordinator</a>
+          <a class="chip" href="#ashua-vault-memory">Vault Memory</a>
+        </div>
+
+        <!-- ============ ASHUA HUD ============ -->
+        <article class="log-entry log-entry--feature" id="ashua-hud">
+          <div class="log-meta"><span>2026-12-16</span><span>DSH plugin</span><span>Ashua HUD · v0.5</span></div>
+          <h2>The instrument, recalibrated<span style="color:var(--orange)">.</span></h2>
+          <p class="log-lead">Ashua HUD is the one floating panel that tells the truth about the system underneath — funds, to-do, inbox, delegations, memory and skills. In one evening it was rebuilt in the new Project_Ashua language and given the things it had been missing: real settings and a light mode.</p>
+
+          <div class="log-cols">
+            <div>
+              <h3>What changed</h3>
+              <ul class="log-list">
+                <li><b>UI redesign.</b> From the charcoal-and-amber fixture to the v2 palette — Black Void <code>#101010</code>, Brushed Silver <code>#DCDCDC</code>, Amber Orange <code>#FF6600</code>, Emerald <code>#006C54</code>. Tighter radii, a clear header with logo badge, and six readout keys (Funds, To-Do, Inbox, Delegations, Memory, Skills) with dot-matrix numerals, a thermal spending field and step-sequencer delegations.</li>
+                <li><b>Settings.</b> The gear between the live clock and close swaps the key row for a settings bar — not a seventh tab. Inside: Alerts (toast sources + test), Display (tab visibility + default tab), Funds headline currency, Appearance, Frame size/position and a profile readout. Everything saves in the browser and applies at once.</li>
+                <li><b>Light mode.</b> A Brushed Silver face with the same data and hierarchy as the dark panel — legible in daylight, no washed-out orange on light surfaces.</li>
+                <li><b>Seamless with DeepSeek Harness.</b> Auto follows the DSH theme, uses the same window language and keyboard habits (Esc closes, focus returns to the gear), and keeps the whole HUD readable as part of the host UI rather than a widget bolted on top.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Why these decisions</h3>
+              <p>The brand grew, and the old face started to read like yesterday's hardware. The new palette does the work: orange is only the loud signal — the active key, the live dot, the peak of the chart — while silver carries the type and emerald marks the steady states.</p>
+              <p>Settings moved behind a gear because seven tabs made the instrument look like a settings panel. An alert, a tab or a currency is a calibration, not a destination. The panel should open on the thing you came to read.</p>
+              <p>Light mode was not a filter or an inversion. It is a second ground in the same system — silver, ink and ember — so the HUD can live in DSH's light theme without going pale. The same rule runs through both faces: <em>it is still one instrument.</em></p>
+            </div>
+          </div>
+
+          <div class="log-shots log-shots--3">
+            <figure class="log-shot">
+              <span class="log-tag">Before · the fixture</span>
+              <img src="assets/img/log-hud-before.webp" width="1200" height="871" loading="lazy" alt="Ashua HUD before the redesign: dark charcoal panel with amber active tab, dotted amber chart and funds readout.">
+            </figure>
+            <figure class="log-shot">
+              <span class="log-tag">After · dark</span>
+              <img src="assets/img/log-hud-after-dark.webp" width="1200" height="871" loading="lazy" alt="Ashua HUD after the redesign: Black Void panel with silver type, orange active key and orange thermal dot chart.">
+            </figure>
+            <figure class="log-shot">
+              <span class="log-tag">After · light + settings</span>
+              <img src="assets/img/log-hud-after-light.webp" width="1200" height="871" loading="lazy" alt="Ashua HUD in Brushed Silver light mode with the Settings bar open: Alerts, Display, Funds, Appearance, Frame and Profile.">
+            </figure>
+          </div>
+        </article>
+
+        <!-- ============ ASHUA STUDIO ============ -->
+        <article class="log-entry log-entry--feature" id="ashua-studio">
+          <div class="log-meta"><span>2026-12-16</span><span>Local design board</span><span>Ashua Studio · v2.1</span></div>
+          <h2>A quieter bench for judging the work<span style="color:var(--orange)">.</span></h2>
+          <p class="log-lead">Ashua Studio is the local review board where frames, comments, annotations and notes live without an account. The v2 pass gave it the same Project_Ashua face as the HUD, plus the controls a review bench actually needs — and connected its light/dark state to the DeepSeek Harness chrome that contains it.</p>
+
+          <div class="log-cols">
+            <div>
+              <h3>What changed</h3>
+              <ul class="log-list">
+                <li><b>UI redesign.</b> The whole bench joins the v2 system: Void and Brushed Silver grounds, Signal Orange for the frame that is selected and the active control, emerald for saved/steady states. The Ashua HUD v2 was reviewed inside it.</li>
+                <li><b>Settings.</b> A gear opens a Settings sheet: appearance, interface scale (85 / 100 / 115 / 130%), workspace zoom with Fit readout, full screen — saved on this device.</li>
+                <li><b>Full screen + open tab.</b> The board can take the full window from inside DSH, with state synchronised both ways and Esc to exit; a redirect button opens the same local board in its own browser tab when the review needs the whole screen.</li>
+                <li><b>Light mode.</b> Brushed Silver for the entire embedded board. The theme bridge posts the board's theme to the DSH host so the outer launcher heading, state LED and both HUD/Studio dock chips switch together instead of mismatching.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Why these decisions</h3>
+              <p>A review tool must get out of the way. Dark is the default bench; light is for daylight reviews and matching a light DSH session — so the theme has to travel from the board to its host, not stop at the frame.</p>
+              <p>Zoom, pan, navigator camera and frame notes exist because looking at a design is not a passive act: you lean in, drag the view, point at a rectangle. The settings live in one sheet rather than a strip of tools across the canvas.</p>
+              <p>The new UI is not only a coat of paint — it is the same instrument grammar as Ashua HUD so the two feel like products of one studio, made to belong inside DSH.</p>
+            </div>
+          </div>
+
+          <div class="log-shots log-shots--3">
+            <figure class="log-shot">
+              <span class="log-tag">Before · review bench</span>
+              <img src="assets/img/log-studio-before.webp" width="1200" height="750" loading="lazy" alt="Ashua Studio before the redesign: dark three-column review bench with frames, annotated canvas and comments.">
+            </figure>
+            <figure class="log-shot">
+              <span class="log-tag">After · dark</span>
+              <img src="assets/img/log-studio-after-dark.webp" width="1200" height="750" loading="lazy" alt="Ashua Studio after the redesign: Black Void bench with orange active state, frame list, navigator and Ashua HUD v2 on the canvas.">
+            </figure>
+            <figure class="log-shot">
+              <span class="log-tag">After · light</span>
+              <img src="assets/img/log-studio-after-light.webp" width="1200" height="750" loading="lazy" alt="Ashua Studio in Brushed Silver light mode with the frame list, review canvas and navigator in light surfaces.">
+            </figure>
+          </div>
+        </article>
+
+        <!-- ============ EARLIER INSTRUMENTS ============ -->
+        <div class="log-divider"><span>Earlier in the rack</span></div>
+
+        <article class="log-entry" id="ashua-guard">
+          <div class="log-meta"><span>DSH plugin</span><span>Guardrails</span></div>
+          <div class="log-row">
+            <div><h2>Ashua Guard</h2></div>
+            <div>
+              <p>Protects a session from becoming too expensive. A nudge at thirty minutes plus a warning when time or spend runs long, with budget caps, guard limits and refused runs treated as first-class states.</p>
+              <p class="log-why"><b>Decision:</b> a long session should tell you it is long before the invoice does. Built as a plugin so the warning lives where the work happens.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry" id="ashua-todo">
+          <div class="log-meta"><span>DSH plugin</span><span>Vault workflow</span></div>
+          <div class="log-row">
+            <div><h2>Ashua Todo</h2></div>
+            <div>
+              <p>The only writer of Project_Ashua's vault to-do lists — stable IDs, sections, evidence links and a retire path, so every item can be traced back to why it existed.</p>
+              <p class="log-why"><b>Decision:</b> one writer keeps the lists honest. Nothing is silently deleted; an item retires with a reason.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry" id="ashua-memory-map">
+          <div class="log-meta"><span>DSH plugin</span><span>Memory</span></div>
+          <div class="log-row">
+            <div><h2>Ashua Memory Map</h2></div>
+            <div>
+              <p>Shows the vault's memory network and live retrieval trails inside DeepSeek Harness, and stages an Obsidian graph note. The graph and live layer were split with an ETag — the steady-state payload fell from roughly 93.8 KB a tick to 154 bytes when only the live layer moved.</p>
+              <p class="log-why"><b>Decision:</b> memory should be visible, and watching it should not cost more than the thing being watched.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry" id="ashua-inbox">
+          <div class="log-meta"><span>DSH plugin</span><span>Notices</span></div>
+          <div class="log-row">
+            <div><h2>Ashua Inbox</h2></div>
+            <div>
+              <p>One append-only notice bus every plugin, task or agent can publish to — read from a sidebar chip and panel. Severity ticks, meta lines and action keys keep the noise sorted.</p>
+              <p class="log-why"><b>Decision:</b> notices arrive in one place and never mutate history.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry" id="ashua-coordinator">
+          <div class="log-meta"><span>DSH plugin</span><span>Delegation</span></div>
+          <div class="log-row">
+            <div><h2>Ashua Coordinator</h2></div>
+            <div>
+              <p>Host-only delegation coordinator and monitoring card: one step-thresholded delegate at a time, with the spend and budget of every child in view.</p>
+              <p class="log-why"><b>Decision:</b> help from subagents is only help when cost and progress stay legible to the lead.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry" id="ashua-vault-memory">
+          <div class="log-meta"><span>DSH plugin</span><span>Retrieval</span></div>
+          <div class="log-row">
+            <div><h2>Ashua Vault Memory</h2></div>
+            <div>
+              <p>Local Obsidian vault memory for DeepSeek Harness — stable cached anchors, hybrid retrieval with BM25 scoring, context-enriched chunks and synonym expansion.</p>
+              <p class="log-why"><b>Decision:</b> memory is plain Markdown, local, readable and yours. No black box between you and what was remembered.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-mark"><img src="assets/img/mark-frame2.svg" alt="" width="36" height="34"></span>
+            <span class="brand-name">Project_Ashua</span>
+          </div>
+          <p class="footer-tag">Human artisanal × AI collaboration. Made with care by A_Viscode.</p>
+        </div>
+        <nav aria-label="Footer">
+          <div class="footer-links">
+            <a href="work.html">Work</a>
+            <a href="logbook.html">Logbook</a>
+            <a href="about.html">About</a>
+            <a href="https://github.com/a-viscode" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://www.instagram.com/a_viscode/" target="_blank" rel="noopener">Instagram ↗</a>
+            <a href="https://www.reddit.com/user/project_ashua/" target="_blank" rel="noopener">Reddit ↗</a>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Project_Ashua · A_Viscode</span><span>Digitalus Imago Dei</span></div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
