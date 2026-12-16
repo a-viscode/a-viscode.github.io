@@ -502,3 +502,11 @@ article[id] { scroll-margin-top: 96px; }
   .log-cols, .log-row { grid-template-columns: 1fr; }
   .log-shots--3 { grid-template-columns: 1fr; }
 }
+
+/* ---------------------------------------------------------------- studio wall */
+.wallpaper-note { margin: 0; }
+.wallpaper-note-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-bottom: 14px; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-dark-dim); }
+.wallpaper-note-head span:first-child { font-family: var(--font); font-weight: 700; font-size: clamp(1.1rem, 1.6vw, 1.35rem); letter-spacing: -0.02em; text-transform: none; color: var(--ink-dark); }
+.wallpaper-frame { border-radius: var(--r-lg); overflow: hidden; background: #0d0d0f; border: 1px solid var(--line-light); }
+.wallpaper-frame img { width: 100%; height: auto; display: block; transition: transform 1.1s var(--ease-out); }
+.wallpaper-frame:hover img { transform: scale(1.025); }
